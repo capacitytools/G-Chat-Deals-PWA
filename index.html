@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6C3CE1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>G-Chat Deals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash">
+        <div class="splash-content">
+            <div class="splash-logo">G-Chat</div>
+            <div class="splash-sub">One Hub. All Deals.</div>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" style="display:none;">
+        <!-- Top Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">G-Chat</div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="notifBtn">🔔</button>
+                    <button class="icon-btn" id="profileBtn">👤</button>
+                </div>
+            </div>
+            <div class="header-sub">🔥 Daily Deals • Shop Smarter. Save Bigger.</div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search deals... (e.g., laptop under 500)">
+                <button id="searchBtn" class="search-btn">Go</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Flash Deals -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>⚡ Flash Deals</h2>
+                    <span class="timer" id="timer">2:45:30</span>
+                </div>
+                <div class="deal-grid" id="flashDeals">
+                    <!-- Deals loaded by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Deal Tracker (Alerts) -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>📊 Your Alerts</h2>
+                    <button class="add-alert-btn" id="addAlertBtn">+ Add</button>
+                </div>
+                <div class="alert-list" id="alertList">
+                    <div class="empty-state">No alerts yet. Set price drops!</div>
+                </div>
+            </section>
+
+            <!-- Featured Deals -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🔥 Trending Deals</h2>
+                </div>
+                <div class="deal-grid" id="trendingDeals">
+                    <!-- Loaded by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Group Buy -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🤝 Group Buy</h2>
+                    <span class="badge">3 joined</span>
+                </div>
+                <div class="group-buy-card">
+                    <div class="group-item">
+                        <span class="product-name">AirPods Pro 2</span>
+                        <span class="price">$139 <span class="original">$249</span></span>
+                        <div class="group-progress">
+                            <div class="progress-bar" style="width:60%"></div>
+                            <span class="progress-text">3/5 buyers</span>
+                        </div>
+                        <button class="join-group-btn">Join Group Buy</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cashback Hub -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>💰 Cashback Hub</h2>
+                </div>
+                <div class="cashback-card">
+                    <div class="cashback-balance">
+                        <span class="label">Your Balance</span>
+                        <span class="amount" id="cashbackBalance">$24.50</span>
+                    </div>
+                    <div class="cashback-actions">
+                        <button class="cashback-btn" id="withdrawBtn">💳 Withdraw</button>
+                        <button class="cashback-btn secondary" id="historyBtn">📜 History</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Share & Earn -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🌐 Share & Earn</h2>
+                </div>
+                <div class="referral-card">
+                    <p>Share deals with friends and earn 2% cashback!</p>
+                    <div class="referral-link-box">
+                        <input type="text" id="referralLink" value="https://gchat.com/ref/your-id" readonly>
+                        <button id="copyLinkBtn">📋 Copy</button>
+                    </div>
+                    <div class="referral-stats">
+                        <span>👥 Friends joined: <strong id="referralCount">12</strong></span>
+                        <span>💰 Earned: <strong id="referralEarnings">$8.40</strong></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-tab="deals">
+                <span class="nav-icon">🔥</span>
+                <span class="nav-label">Deals</span>
+            </button>
+            <button class="nav-item" data-tab="alerts">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-label">Alerts</span>
+            </button>
+            <button class="nav-item" data-tab="wallet">
+                <span class="nav-icon">💰</span>
+                <span class="nav-label">Wallet</span>
+            </button>
+            <button class="nav-item" data-tab="profile">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal for Adding Alerts -->
+    <div class="modal" id="alertModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Set Price Alert</h3>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="alertProduct" placeholder="Product name (e.g., PS5)" class="modal-input">
+                <input type="number" id="alertPrice" placeholder="Target price (e.g., 450)" class="modal-input">
+                <button class="modal-btn" id="saveAlert">Save Alert</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
