@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title></head>
+<body>
+    <h2>G-Chat Icon Generator</h2>
+    <p>Run this once to create icons, or use any 512x512 image named "icon-512.png"</p>
+    <canvas id="c" width="512" height="512"></canvas>
+    <button onclick="generate()">Generate Icons</button>
+    <script>
+        function generate() {
+            const canvas = document.getElementById('c');
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0,0,512,512);
+            grad.addColorStop(0,'#6C3CE1');
+            grad.addColorStop(1,'#FF6B35');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0,0,512,512);
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 200px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('G',256,256);
+            ctx.font = '40px Arial';
+            ctx.fillText('Chat',256,350);
+            
+            const link = document.createElement('a');
+            link.download = 'icon-512.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>
